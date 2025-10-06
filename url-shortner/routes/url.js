@@ -7,4 +7,5 @@ const urlRoute = express.Router();
 
 urlRoute.post("/", handleGenerateNewShortURL);
 urlRoute.get("/analytics/:shortId", handleAnalyticsURLs);
+
 export default urlRoute;

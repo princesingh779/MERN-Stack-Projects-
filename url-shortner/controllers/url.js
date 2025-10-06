@@ -8,6 +8,12 @@ export default async function handleGenerateNewShortURL(req, res) {
 
   if (!body.url) return res.status(400).json({ error: "url is required" });
 
+  const existedURL = await URL.findOne({ redirectURL: body.url });
+
+  if (existedURL && existedURL.length != 0)
+    return res.render("Home", {
+      msg: "This url is already Existed",
+    });
   const shortId = nanoid(8);
 
   console.log(shortId);
@@ -18,7 +24,12 @@ export default async function handleGenerateNewShortURL(req, res) {
     visitedHistory: [],
   });
 
-  res.json({ id: shortId });
+  const allUrls = await URL.find({});
+
+  res.render("Home", {
+    id: shortId,
+    urls: allUrls,
+  });
 }
 
 export async function handleAnalyticsURLs(req, res) {
